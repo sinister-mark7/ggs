@@ -1,0 +1,130 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Custom Editorial Aesthetic brand theme */
+  --color-brand-bg: #f8f7f2;
+  --color-brand-surface: #f8f7f2;
+  --color-brand-surface-dim: #f1f0e8;
+  --color-brand-surface-bright: #ffffff;
+  --color-brand-surface-lowest: #eae9e0;
+  --color-brand-surface-low: #f4f3eb;
+  --color-brand-surface-container: #ffffff;
+  --color-brand-surface-high: #eae8dd;
+  --color-brand-surface-highest: #dfded2;
+  
+  --color-brand-primary: #d34a2e; /* Terracotta orange/red */
+  --color-brand-on-primary: #f8f7f2;
+  --color-brand-primary-container: #f5eae6;
+  --color-brand-on-primary-container: #d34a2e;
+  --color-brand-inverse-primary: #8c2411;
+  
+  --color-brand-secondary: #2c5234; /* Forest green */
+  --color-brand-on-secondary: #f8f7f2;
+  --color-brand-secondary-container: #eef3ef;
+  --color-brand-on-secondary-container: #2c5234;
+  
+  --color-brand-tertiary: #141414;
+  --color-brand-on-tertiary: #f8f7f2;
+  
+  --color-brand-on-surface: #141414;
+  --color-brand-on-surface-variant: #5e5d56;
+  --color-brand-outline: #141414;
+  --color-brand-outline-variant: #eae8dd;
+  
+  --animate-marquee: scroll 40s linear infinite;
+}
+
+/* Custom Base styles matching Editorial layout */
+body {
+  background-color: #f8f7f2;
+  color: #141414;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Editorial Minimalist Tactile Cards */
+.glass-card {
+  background: #ffffff;
+  border: 1px solid #141414;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 2px 2px 0px rgba(20, 20, 20, 0.1);
+}
+
+.glass-card:hover {
+  border-color: #d34a2e;
+  background: #ffffff;
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0px #141414;
+}
+
+/* Touch targets / Buttons with Editorial accent */
+.glow-button {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #141414;
+}
+
+.glow-button:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+  box-shadow: 3px 3px 0px #141414;
+}
+
+.glow-button-purple {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #141414;
+}
+
+.glow-button-purple:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+  box-shadow: 3px 3px 0px #141414;
+}
+
+/* Marquee Scroller */
+.marquee-container {
+  display: flex;
+  overflow: hidden;
+  user-select: none;
+  mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+}
+
+.marquee-content {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-around;
+  gap: 4rem;
+  min-width: 100%;
+  animation: scroll 35s linear infinite;
+}
+
+@keyframes scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #eae9e0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #141414;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #d34a2e;
+}

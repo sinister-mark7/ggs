@@ -1,0 +1,6 @@
+{
+  "name": "Lumina AI",
+  "description": "An elite educational landing page and platform for mastering the AI revolution, with interactive workshops, fellowships, and self-paced courses.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
